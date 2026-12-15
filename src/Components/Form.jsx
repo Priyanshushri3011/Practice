@@ -17,7 +17,12 @@ function Form() {
     setData({name:"",email:""})
     // console.log(data);
 
-    localStorage.setItem('info',JSON.stringify((data)))
+    
+    const savedata = JSON.parse(localStorage.getItem('info')) || []
+    const updatedata = [...savedata,data]
+    localStorage.setItem('info',JSON.stringify((updatedata)))
+
+    // console.log(updatedata);
     
   }
 
